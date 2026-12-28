@@ -1,0 +1,38 @@
+/* Боковой переключатель вариантов. Не участвует в раскладке: ярлык стоит в правом поле страницы
+   (у содержимого там отступ --pad), панель открывается поверх по клику. */
+.vsw { --k: max(1, var(--unzoom, 1)); /* на окнах уже 1440 страница уменьшается, а переключатель остаётся читаемым */ position: fixed; right: 0; top: 50%; z-index: 38; font-family: inherit; }
+.vsw__tab {
+  position: absolute; right: 0; top: 0; transform: translateY(-50%); width: min(20px, var(--pad) - 2px); height: calc(104px * var(--k));
+  display: grid; place-items: center; background: var(--dk); color: var(--white); border-radius: 6px 0 0 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25);
+  transition: background-color .25s, opacity .25s, visibility .25s;
+}
+.vsw__tab span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: calc(11px * var(--k)); line-height: 1; font-weight: 500; letter-spacing: .02em; }
+.vsw__tab:hover { background: var(--green); }
+.vsw__panel {
+  position: absolute; right: 12px; top: 0; transform: translate(16px, -50%); zoom: var(--k); width: 248px; padding: 16px;
+  max-height: calc(var(--screen, 100vh) / var(--k) - 24px); overflow-y: auto;
+  background: var(--white); color: var(--dk); border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .24);
+  opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s, visibility .25s;
+}
+.vsw.is-open .vsw__panel { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+.vsw.is-open .vsw__tab { opacity: 0; visibility: hidden; }
+.vsw__head { display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 1.2; font-weight: 600; }
+.vsw__close { width: 28px; height: 28px; margin: -6px -8px -6px 0; display: grid; place-items: center; border-radius: 6px; }
+.vsw__close:hover { background: var(--lg); }
+.vsw__close svg { width: 14px; height: 14px; }
+.vsw__row { margin-top: 16px; }
+.vsw__name { display: block; font-size: 12px; line-height: 1.3; color: #5f6366; text-align: left; }
+button.vsw__name:hover { color: var(--dk); text-decoration: underline; text-underline-offset: 2px; }
+.vsw__row.is-here .vsw__name { color: var(--dk); font-weight: 600; }
+.vsw__row.is-here .vsw__name::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--green); vertical-align: 1px; }
+.vsw__seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-top: 6px; padding: 2px; background: var(--lg); border-radius: 8px; }
+.vsw__opt { min-height: 30px; padding: 0 4px; font-size: 12px; line-height: 1.1; font-weight: 500; white-space: nowrap; border-radius: 6px; transition: background-color .2s, color .2s; }
+.vsw__opt:hover { background: rgba(255, 255, 255, .7); }
+.vsw__opt[aria-pressed="true"] { background: var(--dk); color: var(--white); }
+.vsw :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 1023px) { .vsw__row--d { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vsw *, .vsw { transition: none !important; } }
+@media print { .vsw { display: none; } }
+
+/* Заголовки, теги и сноска больше не переключают варианты — обычный курсор */
+.hero__switch, .so__title, .projects__title, .women__title, .fn, .hero__note-ast { cursor: auto; }
